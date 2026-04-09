@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ورشة الكتف</title>
+
+<style>
+body{
+font-family: "Arial";
+background: #eef2f6;
+padding: 20px;
+}
+
+.box{
+max-width: 850px;
+margin: auto;
+background: white;
+padding: 25px;
+border-radius: 14px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+border-top: 6px solid #0d6efd;
+}
+
+/* العناوين */
+h1{
+text-align:center;
+color:#0d6efd;
+margin-bottom:5px;
+font-size:28px;
+}
+
+h2{
+text-align:center;
+color:#333;
+margin-top:0;
+font-size:20px;
+font-weight:600;
+}
+
+.section-title{
+text-align:center;
+margin:20px 0 10px;
+color:#0d6efd;
+font-size:18px;
+font-weight:bold;
+text-transform:uppercase;
+}
+
+/* النص */
+pre{
+white-space: pre-wrap;
+line-height: 1.9;
+font-size: 15px;
+color:#222;
+background:#f8f9fa;
+padding:15px;
+border-radius:10px;
+border-right:4px solid #0d6efd;
+}
+
+/* المدخلات */
+input,button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+button{
+background:#0d6efd;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0b5ed7;
+}
+
+/* رسائل */
+.success{color:green;text-align:center;font-weight:bold}
+.error{color:red;text-align:center;font-weight:bold}
+
+hr{
+margin:20px 0;
+border:0;
+border-top:1px solid #ddd;
+}
+
+/* 👇 حقوق النشر */
+.footer{
+text-align:center;
+margin-top:25px;
+font-size:13px;
+color:#666;
+line-height:1.8;
+}
+.footer strong{
+color:#0d6efd;
+font-size:14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>جامعة صبراتة</h1>
+<h2>كلية علوم التربية البدنية والتأهيل الحركي – الجميل</h2>
+
+<div class="section-title">ورشة عمل</div>
+
+<pre>
+📌 رحلة داخل الكتف  
+أساسيات | كيف يعمل؟ | وكيف يُعالج؟  
+
+💡 أفهم كتفك… عالج حركتك  
+
+🎓 تحت إشراف:  
+د. مفيدة راشد – د. ميلود المريمي  
+
+🏛 بإشراف عام من العميد:  
+د. إبراهيم الشعباني  
+
+👩‍🏫 تقديم:  
+منة الله المريمي  
+ريان بركة  
+رشا جاب الله  
+أبرار أسعود  
+
+🕐 الزمان: 11:00 صباحًا  
+📅 التاريخ: مايو 2026  
+📍 المكان: صالة الألعاب الرياضية  
+
+✨ تذكروا دائمًا: المعرفة بداية التغيير  
+</pre>
+
+<hr>
+
+<div class="section-title">تسجيل الحضور</div>
+
+<input id="name" placeholder="الاسم الثلاثي">
+<input id="class" placeholder="الفصل">
+<input id="id" placeholder="رقم القيد">
+
+<button onclick="send()">تسجيل</button>
+
+<p id="msg"></p>
+
+<!-- 👇 حقوق النشر في آخر الصفحة -->
+<div class="footer">
+حقوق التصميم والنشر © منة الله المريمي 2026<br>
+<strong>معًا من أجل الابتكار</strong>
+</div>
+
+</div>
+
+<script>
+
+let API_URL = "https://script.google.com/macros/s/AKfycbw2q-T6joQ1gKAybLcp2Ee1qEnp49XJDo9dUD8iJblNLChzil2uQcJD2vqQo1tkAXvD/exec";
+
+function send(){
+
+let name = document.getElementById("name").value.trim();
+let cls = document.getElementById("class").value.trim();
+let id = document.getElementById("id").value.trim();
+
+if(!name || !cls || !id){
+document.getElementById("msg").innerHTML="❌ كملي البيانات";
+return;
+}
+
+fetch(API_URL,{
+method:"POST",
+body: new URLSearchParams({
+name: name,
+class: cls,
+id: id
+})
+})
+.then(()=>{
+document.getElementById("msg").innerHTML="✅ تم التسجيل بنجاح";
+})
+.catch(()=>{
+document.getElementById("msg").innerHTML="❌ حدث خطأ";
+});
+
+document.getElementById("name").value="";
+document.getElementById("class").value="";
+document.getElementById("id").value="";
+}
+
+</script>
+
+</body>
+</html>
